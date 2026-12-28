@@ -20,7 +20,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, ubuntu-26.04-arm, macos-latest]
-    uses: manic-systems/workflows/.github/workflows/rust-checks.yml@02fcd089a850e25bc6eff55f74db80c12b54391e # v2.3.4
+    uses: manic-systems/workflows/.github/workflows/rust-checks.yml@d8d9f4345b3edf221a518673cb8872b52e7924ee # v2.4.0
     with:
       os: ${{ matrix.os }}
       flake-check: false
@@ -40,7 +40,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2.0.1
+      - uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           toolchain: 1.97.0
           components: clippy
@@ -52,7 +52,7 @@ jobs:
 
   targets:
     name: Cross-target Clippy
-    uses: manic-systems/workflows/.github/workflows/rust-checks.yml@02fcd089a850e25bc6eff55f74db80c12b54391e # v2.3.4
+    uses: manic-systems/workflows/.github/workflows/rust-checks.yml@d8d9f4345b3edf221a518673cb8872b52e7924ee # v2.4.0
     with:
       os: ubuntu-latest
       install-nix: false
@@ -68,7 +68,7 @@ jobs:
 
   msrv:
     name: MSRV
-    uses: manic-systems/workflows/.github/workflows/rust-checks.yml@02fcd089a850e25bc6eff55f74db80c12b54391e # v2.3.4
+    uses: manic-systems/workflows/.github/workflows/rust-checks.yml@d8d9f4345b3edf221a518673cb8872b52e7924ee # v2.4.0
     with:
       os: ubuntu-latest
       install-nix: false
@@ -82,7 +82,7 @@ jobs:
     permissions:
       actions: write
       contents: read
-    uses: manic-systems/workflows/.github/workflows/nix-checks.yml@02fcd089a850e25bc6eff55f74db80c12b54391e # v2.3.4
+    uses: manic-systems/workflows/.github/workflows/nix-checks.yml@d8d9f4345b3edf221a518673cb8872b52e7924ee # v2.4.0
     with:
       os: ubuntu-latest
       cache: true
@@ -90,7 +90,7 @@ jobs:
 
   actions:
     name: Actions Lint
-    uses: manic-systems/workflows/.github/workflows/actions-lint.yml@02fcd089a850e25bc6eff55f74db80c12b54391e # v2.3.4
+    uses: manic-systems/workflows/.github/workflows/actions-lint.yml@d8d9f4345b3edf221a518673cb8872b52e7924ee # v2.4.0
 
   required:
     name: Required Checks
